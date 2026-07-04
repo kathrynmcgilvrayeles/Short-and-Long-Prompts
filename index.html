@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompts Accordion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Accordion Styling */
+        details {
+            border: 1px solid #1f2a52;
+            overflow: hidden; /* Ensures background colors don't bleed past rounded corners */
+        }
+
+        summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #1f2a52;
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        summary:hover {
+            background-color: #2a3a6e;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion-content {
+            background-color: #d2f0f0;
+            color: #374151;
+            line-height: 1.6;
+            border-top: 1px solid #b1dcdc;
+        }
+
+        /* Rotation logic */
+        .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+
+        details[open] .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        /* List Styling */
+        .content-list {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+
+        .content-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header {
+            display: block;
+            font-weight: 700;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: #1f2a52;
+        }
+
+        .section-header:first-child {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body class="bg-white antialiased min-h-screen p-6 md:p-12">
+
+    <div class="max-w-4xl mx-auto w-full">
+        
+        <!-- Short Prompt Item -->
+        <details class="mb-6 rounded-lg shadow-sm group">
+            <summary class="p-4 md:p-5">
+                <span class="text-xl md:text-2xl font-semibold select-none">Short Prompt</span>
+                <svg class="arrow-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </summary>
+            <div class="accordion-content p-5 md:p-8">
+                <p class="text-lg">
+                    I am a trainer who works in an office. I want to create a micro-course on accepted fashion for casual Fridays in the office. Make it friendly. Display with headings and dot points.
+                </p>
+            </div>
+        </details>
+
+        <!-- Improved Prompt Item -->
+        <details class="mb-6 rounded-lg shadow-sm group">
+            <summary class="p-4 md:p-5">
+                <span class="text-xl md:text-2xl font-semibold select-none">Improved Prompt</span>
+                <svg class="arrow-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </summary>
+            <div class="accordion-content p-5 md:p-8">
+                <p class="mb-6 italic text-gray-700">
+                    I am a trainer who works in an office. I want to create a micro-course on accepted fashion for casual Fridays in the office. Follow this structure for the course:
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Instructions Section -->
+                    <section>
+                        <span class="section-header">Instructions</span>
+                        <ul class="content-list">
+                            <li>Follow this structure for the course.</li>
+                            <li>Include an introduction, course outline, and course objectives or outcomes.</li>
+                            <li>Divide into learning modules with content structured into sections (using 1.1, 2.1, 3.1, etc.).</li>
+                            <li>Include learning activities (showing expected answers if applicable).</li>
+                            <li>Create a five-question multiple choice quiz at the end, including the answers.</li>
+                        </ul>
+                    </section>
+
+                    <!-- Behaviours Section -->
+                    <section>
+                        <span class="section-header">Behaviours</span>
+                        <ul class="content-list">
+                            <li>Maintain a friendly and encouraging tone throughout.</li>
+                        </ul>
+                    </section>
+
+                    <!-- Other Considerations Section -->
+                    <section>
+                        <span class="section-header">Other Considerations</span>
+                        <ul class="content-list">
+                            <li>Use plain boxes as placeholders for images, videos, or podcasts.</li>
+                            <li>Incorporate tables where images can be added to enhance visual interest.</li>
+                            <li>Use thin, modern icons to break up the learning content.</li>
+                            <li>Apply Learning Science Principles, Universal Learning Design, and andragogy theories.</li>
+                            <li>Use <strong>Australian English</strong> (e.g., 'analyse' instead of 'analyze') while maintaining professional standards.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </details>
+
+    </div>
+
+</body>
+</html>
